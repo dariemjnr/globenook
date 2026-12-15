@@ -1,0 +1,50 @@
+{
+  "name": "globenook",
+  "version": "0.1.0",
+  "description": "Ready-made map examples and small TypeScript helpers for CesiumJS that run without a Cesium ion token.",
+  "keywords": [
+    "cesiumjs",
+    "cesium",
+    "3d-map",
+    "globe",
+    "geospatial",
+    "openstreetmap",
+    "typescript",
+    "examples"
+  ],
+  "license": "MIT",
+  "author": "Naandam Dariem",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "src/",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "examples:build": "node scripts/build-examples.js",
+    "examples": "node scripts/build-examples.js && node scripts/serve.js",
+    "check:examples": "node scripts/check-examples.js",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "cesium": "^1.120.0"
+  },
+  "devDependencies": {
+    "cesium": "1.148.1",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

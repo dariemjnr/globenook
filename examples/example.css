@@ -1,0 +1,70 @@
+html,
+body {
+	margin: 0;
+	height: 100%;
+	font-family: system-ui, sans-serif;
+	background: #111;
+	color: #eee;
+}
+
+#map {
+	position: absolute;
+	inset: 0;
+}
+
+.panel {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	z-index: 1;
+	max-width: 22rem;
+	padding: 0.75rem 1rem;
+	border-radius: 6px;
+	background: rgba(20, 20, 20, 0.85);
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.panel h1 {
+	margin: 0 0 0.25rem;
+	font-size: 16px;
+}
+
+.panel p {
+	margin: 0.25rem 0;
+}
+
+.panel a {
+	color: #74c0fc;
+}
+
+.panel button,
+.panel input {
+	font: inherit;
+	margin-top: 0.4rem;
+}
+
+.panel input {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.hidden {
+	display: none;
+}
+
+/* The list of examples on index.html */
+.index {
+	max-width: 44rem;
+	margin: 2rem auto;
+	padding: 0 1rem;
+	line-height: 1.5;
+}
+
+.index a {
+	color: #74c0fc;
+}
+
+.index li {
+	margin: 0.5rem 0;
+}
