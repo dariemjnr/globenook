@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest a new helper, an option or a new example.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        globenook's helpers take plain places in degrees and meters, and run
+        without a Cesium ion token unless that's their point. The
+        "Limitations" section of the README lists gaps we already know about.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to build?
+      description: The map you're making, and the CesiumJS code you find yourself writing again and again.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like globenook to have?
+      description: If it's a helper, show how you'd call it.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Other ways you've tried
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you like to work on this?
+      options:
+        - "Yes, I'd like to send a pull request"
+        - "Maybe, with some guidance"
+        - "No"
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I agree to follow this project's [Code of Conduct](https://github.com/dariemjnr/globenook/blob/main/CODE_OF_CONDUCT.md).
+          required: true

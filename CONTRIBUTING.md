@@ -2,6 +2,9 @@
 
 Thanks for helping. This guide covers how to build, test and send a change.
 
+Everyone who takes part, in issues, pull requests or anywhere else in the
+project, is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Reporting a bug
 
 Open an issue with:
@@ -55,6 +58,12 @@ artifact.
 4. Run `npm run examples` and check it in a browser.
 
 Examples should run without a Cesium ion token unless that's their point.
+
+## Ideas for a first change
+
+Issues labelled "good first issue" are small, well-described changes
+that are a good way to learn the code. Leave a comment on one before you
+start, so two people don't work on the same thing.
 
 ## Style
 

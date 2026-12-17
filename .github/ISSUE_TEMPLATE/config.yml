@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to build, test and send a change
+    url: https://github.com/dariemjnr/globenook/blob/main/CONTRIBUTING.md
+    about: Read the contributing guide before opening a pull request.
+  - name: Questions about CesiumJS itself
+    url: https://community.cesium.com/
+    about: For CesiumJS questions that aren't about globenook, the Cesium community forum is the best place.
