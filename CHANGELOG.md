@@ -9,6 +9,7 @@ follow [Semantic Versioning](https://semver.org/).
 ### Added
 
 - `parseTrackCsv` reads time-stamped track samples from CSV text.
+  A blank height cell leaves that sample without a height.
 - `bearingBetween(a, b)` returns the initial great-circle bearing.
 
 ## [0.1.0] - 2026-12-15

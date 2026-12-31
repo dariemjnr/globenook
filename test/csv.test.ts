@@ -31,6 +31,20 @@ describe("parseTrackCsv", () => {
 		]);
 	});
 
+	it.each(["", "   ", '""', '"  "'])("omits a blank height %j only on that row", (blank) => {
+		const csv = `time,lon,lat,height\n${first},1,2,${blank}\n${second},3,4,0`;
+		expect(parseTrackCsv(csv)).toStrictEqual([
+			{ time: first, lon: 1, lat: 2 },
+			{ time: second, lon: 3, lat: 4, height: 0 },
+		]);
+	});
+
+	it("still checks the field count and nonempty heights after a blank cell", () => {
+		const csv = `time,alt,lon,lat\n${first},,1,2\n`;
+		expect(() => parseTrackCsv(csv + `${second},3,4`)).toThrow(/line 3: expected 4 fields/);
+		expect(() => parseTrackCsv(csv + `${second},high,3,4`)).toThrow(/line 3: invalid height/);
+	});
+
 	it("names the missing column and the line containing the header", () => {
 		expect(() => parseTrackCsv("\ntime,lon,height")).toThrow(/line 2.*lat/);
 		expect(() => parseTrackCsv("")).toThrow(RangeError);

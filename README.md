@@ -99,8 +99,9 @@ viewer.trackedEntity = plane; // follow it
 You can also pass `parseTrackCsv(text)` to `addTrack`. Use one sample per line
 with an ISO 8601 `time`, `lon`, `lat` and optional `height` in meters. Headers
 can be in any order or case. The parser also accepts `longitude` or `lng`,
-`latitude`, and `altitude` or `alt`. It skips blank lines and reports the
-line number if a value is invalid.
+`latitude`, and `altitude` or `alt`. A blank height cell omits `height` for
+that sample. An explicit `0` is preserved. The parser skips blank lines and
+reports the line number if a value is invalid.
 
 With a Cesium ion token, for terrain:
 

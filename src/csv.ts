@@ -36,6 +36,7 @@ function readNumber(value: string, name: string, line: number): number {
  * Reads one sample per nonblank line in file order. The first line names the
  * columns: ISO 8601 time, lon (lng or longitude), lat (latitude) and optional
  * height (alt or altitude) in meters. Column names are case-insensitive.
+ * A blank height cell leaves `height` unset for that sample.
  * Quoted fields may contain commas and doubled quotes, but not line breaks.
  * Throws a `RangeError` with the line number for malformed data.
  */
@@ -73,7 +74,9 @@ export function parseTrackCsv(text: string): TrackSample[] {
 		const lat = readNumber(cells[latIndex]!, "lat", line);
 		assertLonLat(lon, lat, `line ${line}`);
 		const sample: TrackSample = { time, lon, lat };
-		if (heightIndex >= 0) sample.height = readNumber(cells[heightIndex]!, "height", line);
+		if (heightIndex >= 0 && cells[heightIndex] !== "") {
+			sample.height = readNumber(cells[heightIndex]!, "height", line);
+		}
 		samples.push(sample);
 	}
 	return samples;
